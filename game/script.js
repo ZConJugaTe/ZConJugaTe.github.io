@@ -1,5 +1,3 @@
-localStorage.setItem("runnerBest", 0);
-
 const stage = document.querySelector("#stage");
 const runner = document.querySelector("#runner");
 const message = document.querySelector("#message");
@@ -9,6 +7,8 @@ const speedEl = document.querySelector("#speed");
 const startButton = document.querySelector("#startButton");
 const pauseButton = document.querySelector("#pauseButton");
 const restartButton = document.querySelector("#restartButton");
+const jumpTouch = document.querySelector("#jumpTouch");
+const slideTouch = document.querySelector("#slideTouch");
 
 const game = {
   running: false,
@@ -107,11 +107,16 @@ function jump() {
   }
 }
 
-function slide() {
+function startSlide() {
   if (!game.running || game.paused || game.runnerY > 0) return;
   game.sliding = true;
   game.slideTimer = 520;
   runner.classList.add("is-sliding");
+}
+
+function stopSlide() {
+  if (!game.sliding) return;
+  game.slideTimer = Math.min(game.slideTimer, 80);
 }
 
 function spawnObstacle() {
@@ -241,7 +246,7 @@ function handleKeydown(event) {
   }
   if (event.key === "ArrowDown") {
     event.preventDefault();
-    slide();
+    startSlide();
   }
   if (event.key.toLowerCase() === "p") {
     event.preventDefault();
@@ -249,8 +254,24 @@ function handleKeydown(event) {
   }
 }
 
+function bindHoldButton(button, startAction, endAction) {
+  button.addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    button.setPointerCapture(event.pointerId);
+    startAction();
+  });
+  button.addEventListener("pointerup", (event) => {
+    event.preventDefault();
+    endAction();
+  });
+  button.addEventListener("pointercancel", endAction);
+  button.addEventListener("lostpointercapture", endAction);
+}
+
 document.addEventListener("keydown", handleKeydown);
 startButton.addEventListener("click", startGame);
 restartButton.addEventListener("click", startGame);
 pauseButton.addEventListener("click", togglePause);
 stage.addEventListener("pointerdown", jump);
+bindHoldButton(jumpTouch, jump, () => {});
+bindHoldButton(slideTouch, startSlide, stopSlide);

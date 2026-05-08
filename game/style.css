@@ -370,6 +370,28 @@ button:disabled:hover {
   flex-wrap: wrap;
 }
 
+.mobile-pad {
+  display: none;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.74);
+  padding: 14px;
+}
+
+.mobile-pad button {
+  flex: 1;
+  min-height: 58px;
+  border-radius: 8px;
+  font-size: 18px;
+  touch-action: none;
+  user-select: none;
+}
+
+.mobile-pad button:active {
+  background: rgba(54, 127, 193, 0.16);
+  transform: translateY(1px);
+}
+
 .controls p {
   margin: 0;
   color: var(--muted);
@@ -420,6 +442,10 @@ kbd {
 }
 
 @media (max-width: 720px) {
+  body {
+    overscroll-behavior: none;
+  }
+
   .game-header,
   .hud,
   .controls {
@@ -429,5 +455,16 @@ kbd {
 
   .runner {
     left: 52px;
+  }
+
+  .mobile-pad {
+    position: sticky;
+    z-index: 5;
+    bottom: 0;
+    display: flex;
+  }
+
+  .stage {
+    height: 360px;
   }
 }
