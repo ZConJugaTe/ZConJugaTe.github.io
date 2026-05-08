@@ -320,7 +320,7 @@ button:disabled:hover {
   border-radius: 8px;
   background:
     linear-gradient(90deg, #7c5b48 0 12px, transparent 12px 46px, #7c5b48 46px 58px),
-    linear-gradient(#7c5b48 0 92px, transparent 92px 184px);
+    linear-gradient(#7c5b48 0 124px, transparent 124px 184px);
 }
 
 .gate::after {
@@ -328,8 +328,8 @@ button:disabled:hover {
   position: absolute;
   left: 12px;
   right: 12px;
-  top: 92px;
-  height: 56px;
+  top: 124px;
+  height: 34px;
   border: 2px dashed rgba(124, 91, 72, 0.42);
   border-radius: 0 0 999px 999px;
 }
