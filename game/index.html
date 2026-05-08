@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>无限跑酷</title>
+    <meta name="description" content="一个简单的无限跑酷小游戏。" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="game-card">
+        <header class="game-header">
+          <div>
+            <p class="kicker">ZConJugaTe / Game</p>
+            <h1>无限跑酷</h1>
+          </div>
+          <a class="home-link" href="../index.html">返回主页</a>
+        </header>
+
+        <section class="hud" aria-label="游戏状态">
+          <div>
+            <span>分数</span>
+            <strong id="score">0</strong>
+          </div>
+          <div>
+            <span>最高分</span>
+            <strong id="best">0</strong>
+          </div>
+          <div>
+            <span>速度</span>
+            <strong id="speed">1.0x</strong>
+          </div>
+        </section>
+
+        <div class="stage" id="stage" tabindex="0" aria-label="无限跑酷游戏区域">
+          <div class="skyline skyline-back"></div>
+          <div class="skyline skyline-front"></div>
+          <div class="cloud cloud-a"></div>
+          <div class="cloud cloud-b"></div>
+          <div class="runner" id="runner" aria-hidden="true">
+            <span class="head"></span>
+            <span class="body"></span>
+            <span class="arm"></span>
+            <span class="leg leg-a"></span>
+            <span class="leg leg-b"></span>
+          </div>
+          <div class="ground"></div>
+          <div class="message" id="message">
+            <strong>按空格开始</strong>
+            <span>上键 / 空格：跳跃 · 下键：下蹲</span>
+          </div>
+        </div>
+
+        <footer class="controls">
+          <button id="startButton" type="button">开始</button>
+          <button id="pauseButton" type="button" disabled>暂停</button>
+          <button id="restartButton" type="button">重新开始</button>
+          <p>使用 <kbd>↑</kbd> 或 <kbd>Space</kbd> 跳跃，使用 <kbd>↓</kbd> 下蹲穿过高门。</p>
+        </footer>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
